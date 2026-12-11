@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 // Tools that live in their own Vercel projects but appear under this site's address.
 // MOCHI_ORIGIN is Mochi's own Vercel address (Mochi project → Settings → Domains).
-const MOCHI_ORIGIN = (process.env.MOCHI_ORIGIN || "https://mochi-pratikjoglekar.vercel.app").replace(/\/$/, "");
+const MOCHI_ORIGIN = (process.env.MOCHI_ORIGIN || "https://mochi-orpin.vercel.app").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   // The chat API reads this file at runtime; make sure it is bundled with the function.
