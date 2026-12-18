@@ -15,7 +15,9 @@ const EASE = [0.22, 1, 0.36, 1] as const
  */
 export default function CountUp({ value, duration = 1.2 }: { value: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" })
+  // Start the moment any part of the number is on screen. A margin that waited until it
+  // was further in left numbers sitting at their starting value ("0%") while visible.
+  const inView = useInView(ref, { once: true })
   const reduce = useReducedMotion()
   const parts = value.split(/(\d+(?:\.\d+)?)/) // odd indexes are numbers
   // For "before → after": the numbers after the arrow start from the ones before it.

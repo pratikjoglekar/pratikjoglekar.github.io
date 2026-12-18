@@ -90,7 +90,7 @@ export const projects: Project[] = [
     company: "Coursera",
     years: "2026",
     metric: "24%",
-    metricLabel: "Engaged with the calculator",
+    metricLabel: "Of exposed visitors engaged with the calculator",
     summary:
       "A pricing calculator that moved purchase decisions upstream: an upfront estimate, plain licensing rules and a guided sales path for larger teams.",
     image: "/images/pricing-calculator/calculator-final.png",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
       problem:
         "Small teams discovered the price, the 5-seat minimum and the licensing rules too late in the purchase journey, which added friction at checkout.",
       role: "Lead Product Designer",
-      team: "2 product designers, engineering, 3 marketers, and data and analytics",
+      team: "1 product designer, engineering, 3 marketers, and data and analytics",
       duration: "Feb – Jul 2026, concept to A/B readout",
       decisions: [
         "Move pricing discovery upstream, even if fewer visitors progress into checkout",
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     company: "HubSpot",
     years: "2022 – 2025",
     metric: "−40%",
-    metricLabel: "Critical usage gaps",
+    metricLabel: "Critical usage situations",
     summary:
       "A usage intelligence layer that made data reliable and let teams monitor customer behaviour without engineering support.",
     image: "/images/uip/library.png",
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     company: "HubSpot",
     years: "2022 – 2025",
     metric: "36%",
-    metricLabel: "Dollar retention with the offer",
+    metricLabel: "Dollar retention among discount recipients",
     summary:
       "A targeted, time-bound offer at the moment of cancellation that extended customer lifetime value without permanent price changes.",
     image: "/images/retention/retention-offer.png",
