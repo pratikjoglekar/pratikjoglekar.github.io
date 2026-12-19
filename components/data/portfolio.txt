@@ -53,8 +53,9 @@ INTERNATIONAL EXPERIENCE:
  
 POSITIONING:
 - I design complex products that feel simple.
-- Site hero, supporting line: "For 8+ years, I have worked on products people have to use at work, and made them want to."
-- Site hero, label line: Senior Product Designer · B2B SaaS · Enterprise · EdTech · Financial services.
+- Site hero, lead-in: "I untangle first, then design."
+- Site hero, headline: "Every product is a system before it is a screen."
+- Site hero, label line: Senior Product Designer · 8+ years · B2B SaaS · Enterprise · EdTech.
 - About (in Pratik's words): "I am fascinated by what happens between a problem and a decision: the assumptions, invisible systems, and small moments that shape how people act. For over 8 years, I have explored them through product design across enterprise SaaS, EdTech, and financial services. I design for more than what people see: what they understand, what they believe, and what they can do next. Whether it is a complex enterprise workflow or an emerging AI experience, I want technology to feel thoughtful and deeply human."
 - I turn ambiguous problem spaces into self-serve, governable experiences.
 - I focus on growth, monetization, activation, governance, and structural durability.

@@ -8,11 +8,14 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-page px-6 outline-none md:px-16">
+      <main id="main" tabIndex={-1} className="w-full outline-none">
+        {/* The hero runs edge to edge; everything after it sits in the page column */}
         <Hero />
-        <Projects />
-        <About />
-        <SiteFooter />
+        <div className="mx-auto w-full max-w-page px-6 md:px-16">
+          <Projects />
+          <About />
+          <SiteFooter />
+        </div>
       </main>
     </>
   )

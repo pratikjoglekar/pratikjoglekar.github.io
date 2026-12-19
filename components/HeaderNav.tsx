@@ -7,7 +7,7 @@ import { contact } from "@/lib/projects"
 import { cn } from "@/lib/utils"
 
 const linkClass =
-  "relative z-10 inline-flex h-9 items-center rounded-full px-2.5 text-body-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-3"
+  "relative z-10 inline-flex h-9 items-center rounded-full px-2.5 max-[399px]:px-1.5 text-body-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-3"
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
 
@@ -60,7 +60,8 @@ export default function HeaderNav() {
           }}
         />
       )}
-      <Link href="/#work" className={linkClass} {...handlers}>
+      {/* On phones the work list starts right under the hero, so the header keeps only the ways to act */}
+      <Link href="/#work" className={cn(linkClass, "hidden sm:inline-flex")} {...handlers}>
         Work
       </Link>
       <Link href="/#about" className={cn(linkClass, "hidden sm:inline-flex")} {...handlers}>

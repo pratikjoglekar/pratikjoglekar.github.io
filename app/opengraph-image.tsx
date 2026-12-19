@@ -31,7 +31,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 28, color: "#777169", letterSpacing: 2 }}>PRATIK JOGLEKAR</div>
         </div>
         <div style={{ fontSize: 76, fontWeight: 300, lineHeight: 1.05, letterSpacing: -2 }}>
-          I design complex products that feel simple.
+          Every product is a system before it is a screen.
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#44403b" }}>
           Senior Product Designer · Coursera · previously HubSpot and MassMutual

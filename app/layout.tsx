@@ -34,7 +34,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Senior Product Designer at Coursera, previously HubSpot and MassMutual. I design complex products that feel simple.";
+  "Senior Product Designer at Coursera, previously HubSpot and MassMutual. Every product is a system before it is a screen.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
