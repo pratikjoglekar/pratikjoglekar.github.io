@@ -164,6 +164,53 @@ html[data-theme="dark"] .intro-bg {
     radial-gradient(ellipse 50% 50% at 50% 50%, #141210 0%, rgba(20, 18, 16, 0) 100%),
     #2a1f17;
 }
+/* The theme switch's circular reveal (components/ds/ThemeToggle.tsx): the browser's own
+   cross-fade is turned off so only the circle shows the change. */
+html.theme-reveal::view-transition-old(root),
+html.theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Case study cards (components/BentoMotion.tsx): a thin light along the card's edge
+   that follows the cursor, in the Sutra border's saffron and cobalt. Mouse only. */
+.tile-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    #ff9933,
+    #8fa3e0 45%,
+    transparent 75%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .group:hover > .tile-glow {
+    opacity: 1;
+  }
+}
+/* The footer monogram's hatching (components/SiteFooter.tsx) drifts along while the
+   footer is hovered: one step is exactly one line spacing (12 × √2), so it loops seamlessly. */
+@keyframes hatch-drift {
+  to {
+    transform: translateX(16.97px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hatch-drift {
+    animation: hatch-drift 2.4s linear infinite paused;
+  }
+  .group:hover .hatch-drift {
+    animation-play-state: running;
+  }
+}
 html.theme-fade,
 html.theme-fade * {
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;

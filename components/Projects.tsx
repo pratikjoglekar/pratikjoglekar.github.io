@@ -27,15 +27,23 @@ const TILES = [
   { tile: "lg:col-span-12 lg:row-span-2", wide: true, row: "", align: "" },
 ] as const
 
-/** Focused crops of each project's key screen, sized for the tiles. */
-/* fitHeight: on desktop, size the screen to the tile height and centre it (for tiles much
-   wider than the screen). Otherwise it fits the tile width. */
-const COVERS: Record<string, { src: string; w: number; h: number; fitHeight?: boolean }> = {
+/** Focused crops of each project's key screen, sized for the tiles. Every screen sits the
+    same way: equal margins at the sides and top, running off the bottom edge, never cut at
+    the sides. */
+const COVERS: Record<string, { src: string; w: number; h: number }> = {
   c4cintegrations: { src: "/images/covers/c4cintegrations.png", w: 1400, h: 868 },
   "pricing-calculator": { src: "/images/covers/pricing-calculator-v3.png", w: 560, h: 704 },
   "usage-intelligence": { src: "/images/covers/usage-intelligence-v3.png", w: 1994, h: 1300 },
-  cancellation: { src: "/images/covers/cancellation.png", w: 800, h: 600, fitHeight: true },
-  dashboard: { src: "/images/covers/dashboard-v2.png", w: 2421, h: 1306, fitHeight: true },
+  cancellation: { src: "/images/covers/cancellation-v2.png", w: 1456, h: 832 },
+  dashboard: { src: "/images/covers/dashboard-v2.png", w: 2421, h: 1306 },
+}
+
+/* Every screen has the same margin above it as at its sides (6% of the card's width) and
+   runs off the bottom edge. Below laptop width the card's height follows its screen, so
+   about a fifth of the screen is always cut off by the bottom, never more than 0.8 tall. */
+function coverRatio(c?: { w: number; h: number }) {
+  const h = c ? c.h / c.w : 0.7
+  return String(1 / Math.min(0.8, 0.06 + 0.8 * 0.88 * h))
 }
 
 export default function Projects() {
@@ -68,8 +76,9 @@ export default function Projects() {
               >
               {/* The screen: always visible, settles in slightly closer on hover */}
               <div
+                style={{ "--ar": coverRatio(COVERS[p.slug]) } as React.CSSProperties}
                 className={cn(
-                  "relative aspect-[16/10] overflow-hidden rounded-card bg-eggshell lg:aspect-auto lg:min-h-0 lg:flex-1",
+                  "@container relative aspect-(--ar) overflow-hidden rounded-card bg-eggshell lg:aspect-auto lg:min-h-0 lg:flex-1",
                   t.wide && "lg:flex-[1.6]"
                 )}
               >
@@ -81,10 +90,11 @@ export default function Projects() {
                   width={COVERS[p.slug]?.w ?? 1440}
                   height={COVERS[p.slug]?.h ?? 1020}
                   alt=""
+                  // UI text needs more than the default compression to stay crisp
+                  quality={92}
                   sizes={t.feature || t.wide ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 640px, (min-width: 768px) 50vw, 100vw"}
                   className={cn(
-                    "absolute top-[9%] left-1/2 h-auto min-h-[92%] w-[88%] max-w-none -translate-x-1/2 rounded-[10px] object-cover object-top shadow-[0_10px_30px_rgba(0,0,0,.08),0_0_0_1px_rgba(0,0,0,.05)] transition-[translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5",
-                    COVERS[p.slug]?.fitHeight && "lg:h-[115%] lg:w-auto lg:max-w-[88%]"
+                    "absolute top-[6cqw] left-1/2 h-auto w-[88%] max-w-none -translate-x-1/2 rounded-[10px] shadow-[0_10px_30px_rgba(0,0,0,.08),0_0_0_1px_rgba(0,0,0,.05)] transition-[translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5"
                   )}
                 />
                 <span

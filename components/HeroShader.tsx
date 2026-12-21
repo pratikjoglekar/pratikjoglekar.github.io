@@ -261,6 +261,23 @@ void main() {
     }
     curls *= smoothstep(-0.02, 0.08, x);
   }
+  // The loops stop curling by x = 0.46 and the curve above is only traced that far, so
+  // from there on each loop thread carries on as a plain thread (the same path, now
+  // just a line) all the way into the point, rather than ending in mid-air.
+  curls *= 1.0 - smoothstep(0.44, 0.46, x);
+  if (!cloudPass && x > 0.43 && x < F.x + 0.01) {
+    float tails = 0.0;
+    for (int c = 0; c < 3; c++) {
+      float fc = float(c);
+      float k3 = hash(fc + 93.0);
+      float lanec = mix(0.17, -0.17, (fc + 0.5) / 3.0);
+      float yb = 0.5 + pow(pull(x), 0.7) * (lanec + 0.1 * sin(x * 8.0 + k3 * 6.283 - t * 0.4));
+      float ad = abs(uv.y - yb);
+      float cth = px * 1.2;
+      tails += exp(-ad * ad / (cth * cth)) * 0.8 + exp(-ad / (px * 6.0)) * 0.14;
+    }
+    curls += tails * smoothstep(0.44, 0.46, x) * before;
+  }
 
   if (cloudPass) {
   // a touch denser on the light page, so thick patches feel richer
@@ -522,7 +539,10 @@ export default function HeroShader({ className = "" }: { className?: string }) {
     }
     const loop = (now: number) => {
       const dt = last ? Math.min(now - last, 50) / 1000 : 0
-      elapsed += dt
+      // the stream slows as the hero scrolls away, to a fifth of its pace at the bottom
+      const r = el.getBoundingClientRect()
+      const away = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)))
+      elapsed += dt * (1 - 0.8 * away)
       last = now
       dark += (darkTarget - dark) * Math.min(1, dt * 6)
       draw()

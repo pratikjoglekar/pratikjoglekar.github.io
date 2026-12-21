@@ -110,6 +110,9 @@ export function BentoTile({
     if (e.pointerType !== "mouse") return
     if (hovered !== index) setHovered(index)
     const r = e.currentTarget.getBoundingClientRect()
+    // where the edge glow is centred (.tile-glow in globals.css)
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`)
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
     const clamp = (v: number) => Math.max(-1, Math.min(1, v))
     px.set(clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2)))
     py.set(clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2)))
@@ -125,6 +128,8 @@ export function BentoTile({
       className={className}
     >
       {children}
+      {/* a soft saffron-to-cobalt light along the edge, following the cursor */}
+      <span aria-hidden className="tile-glow" />
     </m.div>
   )
 }

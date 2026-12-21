@@ -9,7 +9,8 @@ const EASE = [0.22, 1, 0.36, 1] as const
  * Counts every number inside `value` (e.g. "−40%", "35.8%") up from zero the first time
  * it scrolls into view, keeping the surrounding text and decimals. A before → after value
  * ("10% → 31%", "57% → 7%") keeps the "before" still and runs the "after" from the
- * before number, so the count shows the change itself, up or down.
+ * before number, so the count shows the change itself, up or down. There the arrow
+ * draws across first, left to right, and the count starts as it lands.
  * Renders the final value on the server and for reduced motion; screen readers
  * always get the final value.
  */
@@ -35,13 +36,25 @@ export default function CountUp({ value, duration = 1.2 }: { value: string; dura
     ref.current.querySelectorAll<HTMLSpanElement>("[data-n]").forEach((el) => {
       el.textContent = format(parseFloat(el.dataset.from!), el.dataset.n!)
     })
+    ref.current.querySelectorAll<HTMLSpanElement>("[data-arrow]").forEach((el) => {
+      el.style.clipPath = "inset(0 100% 0 0)"
+    })
   }, [reduce, inView])
 
   useEffect(() => {
     if (reduce || !inView || !ref.current) return
     const els = Array.from(ref.current.querySelectorAll<HTMLSpanElement>("[data-n]"))
+    const arrows = Array.from(ref.current.querySelectorAll<HTMLSpanElement>("[data-arrow]"))
+    const draw = arrows.length
+      ? animate(0, 1, {
+          duration: 0.5,
+          ease: EASE,
+          onUpdate: (t) => arrows.forEach((el) => (el.style.clipPath = `inset(0 ${((1 - t) * 100).toFixed(1)}% 0 0)`)),
+        })
+      : null
     const controls = animate(0, 1, {
       duration,
+      delay: arrows.length ? 0.35 : 0,
       ease: EASE,
       onUpdate: (t) =>
         els.forEach((el) => {
@@ -49,7 +62,10 @@ export default function CountUp({ value, duration = 1.2 }: { value: string; dura
           el.textContent = format(a + (parseFloat(el.dataset.n!) - a) * t, el.dataset.n!)
         }),
     })
-    return () => controls.stop()
+    return () => {
+      controls.stop()
+      draw?.stop()
+    }
   }, [reduce, inView, duration])
 
   return (
@@ -61,6 +77,20 @@ export default function CountUp({ value, duration = 1.2 }: { value: string; dura
             <span key={i} data-n={p} data-from={from(i)!}>
               {p}
             </span>
+          ) : i % 2 === 0 && i === arrow ? (
+            // the arrow, split out so it can draw across
+            p.split("→").map((t, k) =>
+              k === 0 ? (
+                t
+              ) : (
+                <span key={k}>
+                  <span data-arrow className="inline-block">
+                    →
+                  </span>
+                  {t}
+                </span>
+              )
+            )
           ) : (
             p
           )

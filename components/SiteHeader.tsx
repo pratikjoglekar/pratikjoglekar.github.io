@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Monogram from "@/components/ds/Monogram"
+import HeaderBar from "@/components/HeaderBar"
 import HeaderNav from "@/components/HeaderNav"
 import { SoundToggle } from "@/components/ds/UiSounds"
 import ThemeToggle from "@/components/ds/ThemeToggle"
@@ -7,6 +8,8 @@ import AskAboutThis from "@/components/case-study/AskAboutThis"
 
 export default function SiteHeader() {
   return (
+    // pinned, and tucks away while reading down (components/HeaderBar.tsx)
+    <HeaderBar>
     <header className="relative z-10 mx-auto flex h-16 w-full max-w-page items-center justify-between px-6 md:h-20 md:px-16">
       <Link
         href="/"
@@ -35,5 +38,6 @@ export default function SiteHeader() {
         </div>
       </div>
     </header>
+    </HeaderBar>
   )
 }

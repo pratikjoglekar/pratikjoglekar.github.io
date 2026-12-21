@@ -34,17 +34,43 @@ export default function ThemeToggle({ className }: { className?: string }) {
     else html.removeAttribute("data-theme")
   }, [theme])
 
-  function toggle() {
+  function toggle(e: React.MouseEvent<HTMLButtonElement>) {
     const html = document.documentElement
-    // a short cross-fade, only for the switch itself
-    html.classList.add("theme-fade")
-    window.setTimeout(() => html.classList.remove("theme-fade"), 450)
-    try {
-      localStorage.setItem(KEY, theme === "dark" ? "light" : "dark")
-    } catch {
-      /* private mode: lasts for this page view */
+    const next: Theme = theme === "dark" ? "light" : "dark"
+    const apply = () => {
+      // set it right away (not on the next render), so a transition snapshot sees it
+      if (next === "dark") html.setAttribute("data-theme", "dark")
+      else html.removeAttribute("data-theme")
+      try {
+        localStorage.setItem(KEY, next)
+      } catch {
+        /* private mode: lasts for this page view */
+      }
+      window.dispatchEvent(new Event(EVENT))
     }
-    window.dispatchEvent(new Event(EVENT))
+
+    // The new theme spreads out in a circle from the toggle. Where the browser cannot do
+    // that, or motion is reduced, it is a short cross-fade instead.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (!document.startViewTransition || reduce) {
+      html.classList.add("theme-fade")
+      window.setTimeout(() => html.classList.remove("theme-fade"), 450)
+      apply()
+      return
+    }
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = r.left + r.width / 2
+    const y = r.top + r.height / 2
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    html.classList.add("theme-reveal")
+    const vt = document.startViewTransition(apply)
+    vt.ready.then(() =>
+      html.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      )
+    )
+    vt.finished.finally(() => html.classList.remove("theme-reveal"))
   }
 
   const dark = theme === "dark"

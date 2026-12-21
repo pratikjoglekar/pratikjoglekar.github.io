@@ -1,4 +1,5 @@
 import HeroBackdrop from "@/components/HeroBackdrop"
+import HeroSettle from "@/components/HeroSettle"
 import { Stagger, StaggerItem } from "@/components/ds/Motion"
 
 /*
@@ -7,11 +8,10 @@ import { Stagger, StaggerItem } from "@/components/ds/Motion"
  */
 export default function Hero() {
   return (
-    <section
-      aria-labelledby="hero-title"
+    <HeroSettle
+      backdrop={<HeroBackdrop />}
       className="relative isolate -mt-16 flex min-h-[88svh] items-center justify-center px-6 pt-24 pb-[22svh] md:-mt-20 md:pb-24 md:min-h-[92svh] md:px-16 md:pt-32"
     >
-      <HeroBackdrop />
 
       {/* Intro lines rise in one after another on page load */}
       <Stagger immediate className="mx-auto flex max-w-5xl flex-col items-center text-center">
@@ -53,6 +53,6 @@ export default function Hero() {
           ))}
         </StaggerItem>
       </Stagger>
-    </section>
+    </HeroSettle>
   )
 }
